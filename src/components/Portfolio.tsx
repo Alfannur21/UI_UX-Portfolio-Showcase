@@ -2,83 +2,11 @@ import { useState } from 'react';
 import { Heart, Eye, TrendingUp, User } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { ProjectDetail } from './ProjectDetail';
-
-interface PortfolioItem {
-  id: number;
-  title: string;
-  designer: string;
-  category: string;
-  image: string;
-  views: number;
-  likes: number;
-  description: string;
-}
-
-const mockPortfolios: PortfolioItem[] = [
-  {
-    id: 1,
-    title: "Modern E-Commerce Dashboard",
-    designer: "Sarah Chen",
-    category: "UI Design",
-    image: "https://images.unsplash.com/photo-1684569546963-792efe6b2a10?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjB1aSUyMGRlc2lnbnxlbnwxfHx8fDE3Njc4ODIzNTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-    views: 4250,
-    likes: 328,
-    description: "A comprehensive dashboard design for modern e-commerce platforms"
-  },
-  {
-    id: 2,
-    title: "Mobile Banking App Interface",
-    designer: "Alex Rodriguez",
-    category: "Mobile UI",
-    image: "https://images.unsplash.com/photo-1605108222700-0d605d9ebafe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2JpbGUlMjBhcHAlMjBpbnRlcmZhY2V8ZW58MXx8fHwxNzY3ODY2NTIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-    views: 3820,
-    likes: 295,
-    description: "Intuitive and secure mobile banking experience design"
-  },
-  {
-    id: 3,
-    title: "SaaS Web Platform Redesign",
-    designer: "Emma Wilson",
-    category: "Web Design",
-    image: "https://images.unsplash.com/photo-1750056393300-102f7c4b8bc2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3ZWIlMjBkZXNpZ24lMjBtb2NrdXB8ZW58MXx8fHwxNzY3ODU5MDEyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-    views: 3650,
-    likes: 281,
-    description: "Complete redesign of a B2B SaaS platform with focus on usability"
-  },
-  {
-    id: 4,
-    title: "UX Wireframe Collection",
-    designer: "Michael Park",
-    category: "UX Design",
-    image: "https://images.unsplash.com/photo-1680016661694-1cd3faf31c3a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx1eCUyMHdpcmVmcmFtZXxlbnwxfHx8fDE3Njc4OTA5NDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
-    views: 2940,
-    likes: 215,
-    description: "Professional wireframe toolkit for rapid prototyping"
-  },
-  {
-    id: 5,
-    title: "Design System Framework",
-    designer: "Lisa Anderson",
-    category: "Design System",
-    image: "https://images.unsplash.com/photo-1716703435551-4326ab111ae2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkZXNpZ24lMjB3b3Jrc3BhY2V8ZW58MXx8fHwxNzY3OTM3NTk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-    views: 2580,
-    likes: 198,
-    description: "Comprehensive design system with reusable components"
-  },
-  {
-    id: 6,
-    title: "Brand Identity Guidelines",
-    designer: "David Kim",
-    category: "Graphic Design",
-    image: "https://images.unsplash.com/photo-1626785774573-4b799315345d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxncmFwaGljJTIwZGVzaWdufGVufDF8fHx8MTc2Nzg5MDgxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
-    views: 2150,
-    likes: 172,
-    description: "Complete brand identity and visual guidelines package"
-  }
-];
+import { PortfolioItem } from '../types';
+import portfolioData from '../data/portfolio.json';
 
 export function Portfolio() {
-  const [portfolios, setPortfolios] = useState(mockPortfolios);
+  const [portfolios, setPortfolios] = useState<PortfolioItem[]>(portfolioData as PortfolioItem[]);
   const [sortBy, setSortBy] = useState<'views' | 'likes'>('views');
   const [likedItems, setLikedItems] = useState<Set<number>>(new Set());
   const [selectedProject, setSelectedProject] = useState<PortfolioItem | null>(null);
@@ -237,3 +165,4 @@ export function Portfolio() {
     </div>
   );
 }
+
